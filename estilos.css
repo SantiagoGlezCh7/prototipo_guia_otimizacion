@@ -1,0 +1,491 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   estilos.css — Guía de Optimización Lineal
+   Modo claro (por defecto) / modo oscuro (html.dark)
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ── Variables: modo claro ─────────────────────────────────────────────── */
+:root {
+  --bg:          #ffffff;
+  --bg-surface:  #f7f8fa;
+  --bg-code:     #f0f1f4;
+  --border:      #d0d4dc;
+  --text:        #1a1d23;
+  --text-muted:  #56606e;
+  --accent:      #2563eb;
+  --accent-dim:  #dbeafe;
+  --success:     #16a34a;
+  --success-dim: #dcfce7;
+  --danger:      #dc2626;
+  --danger-dim:  #fee2e2;
+  --warn-dim:    #fef9c3;
+  --fila-z:      #eff6ff;
+  --fila-optima: #f0fdf4;
+  --radius:      6px;
+  --shadow:      0 1px 4px rgba(0,0,0,.08);
+}
+
+/* ── Variables: modo oscuro ─────────────────────────────────────────────── */
+html.dark {
+  --bg:          #0f1117;
+  --bg-surface:  #1a1e27;
+  --bg-code:     #252933;
+  --border:      #2e3340;
+  --text:        #e4e7ef;
+  --text-muted:  #8b93a7;
+  --accent:      #3b82f6;
+  --accent-dim:  #1e3a5f;
+  --success:     #22c55e;
+  --success-dim: #14532d;
+  --danger:      #f87171;
+  --danger-dim:  #450a0a;
+  --warn-dim:    #422006;
+  --fila-z:      #1e2a3f;
+  --fila-optima: #14301f;
+}
+
+/* ── Reset & base ───────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { font-size: 15px; }
+
+body {
+  font-family: -apple-system, "Segoe UI", system-ui, sans-serif;
+  line-height: 1.6;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+/* ── Header ─────────────────────────────────────────────────────────────── */
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 24px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-surface);
+  gap: 12px;
+}
+
+.app-header h1 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.2;
+}
+
+.app-header p {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+#btn-tema {
+  flex-shrink: 0;
+  background: var(--bg-code);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: var(--radius);
+  padding: 6px 12px;
+  cursor: pointer;
+  font-size: 1rem;
+  line-height: 1;
+  transition: background .15s;
+}
+#btn-tema:hover { background: var(--accent-dim); }
+
+/* ── Tab navigation ─────────────────────────────────────────────────────── */
+.tab-nav {
+  display: flex;
+  gap: 0;
+  border-bottom: 2px solid var(--border);
+  background: var(--bg-surface);
+  padding: 0 24px;
+  overflow-x: auto;
+}
+
+.tab-btn {
+  background: none;
+  border: none;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -2px;
+  padding: 12px 20px;
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color .15s, border-color .15s;
+}
+.tab-btn:hover { color: var(--text); }
+.tab-btn.activo {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+/* ── Tab panels ─────────────────────────────────────────────────────────── */
+.tab-panel { display: none; }
+.tab-panel.activo { display: block; }
+
+.panel-interior {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 28px 24px 60px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+/* ── Form blocks ─────────────────────────────────────────────────────────── */
+.form-bloque {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px 24px;
+}
+
+.form-bloque h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 16px;
+  color: var(--text);
+}
+
+.form-fila {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.form-fila label {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  min-width: 70px;
+}
+
+.form-fila input[type="number"],
+.form-fila select {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 4px;
+  padding: 5px 8px;
+  font-size: 0.9rem;
+  width: 70px;
+}
+
+.form-fila select { width: auto; }
+
+/* Encabezado de columnas de variables en restricciones */
+.restricciones-header {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 4px;
+  padding-left: 2px;
+}
+.restricciones-header span {
+  width: 70px;
+  text-align: center;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+.restricciones-header .lbl-rel { width: 60px; }
+.restricciones-header .lbl-rhs { width: 70px; }
+
+/* Una fila de restricción */
+.restriccion-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.restriccion-row input[type="number"] {
+  width: 70px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 4px;
+  padding: 5px 8px;
+  font-size: 0.9rem;
+}
+.restriccion-row select {
+  width: auto;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 4px;
+  padding: 5px 6px;
+  font-size: 0.9rem;
+}
+.restriccion-row .lbl-idx {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  min-width: 28px;
+}
+
+/* ── Buttons ─────────────────────────────────────────────────────────────── */
+.btn-primario {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius);
+  padding: 9px 20px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity .15s;
+}
+.btn-primario:hover { opacity: .88; }
+
+.btn-secundario {
+  background: var(--bg-code);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 7px 14px;
+  font-size: 0.88rem;
+  cursor: pointer;
+  transition: background .15s;
+}
+.btn-secundario:hover { background: var(--accent-dim); }
+
+.btn-peligro {
+  background: none;
+  color: var(--danger);
+  border: 1px solid var(--danger);
+  border-radius: var(--radius);
+  padding: 4px 9px;
+  font-size: 0.82rem;
+  cursor: pointer;
+  transition: background .15s;
+}
+.btn-peligro:hover { background: var(--danger-dim); }
+
+.form-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+  align-items: center;
+}
+
+/* ── Examples strip ─────────────────────────────────────────────────────── */
+.ejemplos-lista {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.ejemplos-lista span {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-right: 4px;
+}
+
+/* ── Canvas (Método Gráfico only) ───────────────────────────────────────── */
+.canvas-wrapper {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+}
+.canvas-wrapper h3 {
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin-bottom: 10px;
+  color: var(--text);
+}
+#canvas-grafico {
+  display: block;
+  width: 100%;
+  max-width: 700px;
+  height: auto;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--bg);
+}
+
+/* ── Descripción del método (Skill 4) ───────────────────────────────────── */
+.descripcion-metodo {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px 24px;
+}
+.metodo-titulo {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+  color: var(--accent);
+}
+.metodo-descripcion p {
+  margin-bottom: 10px;
+  font-size: 0.93rem;
+  color: var(--text);
+}
+.metodo-descripcion p:last-child { margin-bottom: 0; }
+
+/* ── Video tutorial (Skill 4) ───────────────────────────────────────────── */
+.video-tutorial {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 20px;
+}
+.video-titulo {
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+.video-nota { color: var(--text-muted) !important; }
+
+/* ── Resultado final ─────────────────────────────────────────────────────── */
+.resultado-final {
+  background: var(--success-dim);
+  border: 1px solid var(--success);
+  border-radius: var(--radius);
+  padding: 16px 20px;
+  margin-top: 8px;
+}
+.resultado-final h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+  color: var(--success);
+}
+.tabla-solucion { border-collapse: collapse; }
+.tabla-solucion td {
+  padding: 5px 16px 5px 0;
+  font-size: 0.95rem;
+  vertical-align: middle;
+}
+.tabla-solucion .fila-z td { border-top: 1px solid var(--border); font-size: 1.05rem; }
+
+/* Estado messages */
+.estado-optimo {
+  color: var(--success);
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+.estado-error {
+  background: var(--danger-dim);
+  border: 1px solid var(--danger);
+  color: var(--danger);
+  border-radius: var(--radius);
+  padding: 10px 14px;
+  font-weight: 500;
+  margin: 8px 0;
+}
+.sin-datos { color: var(--text-muted); font-style: italic; }
+
+/* ── Tablero Simplex ─────────────────────────────────────────────────────── */
+.iteraciones-simplex h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+.iteracion-bloque {
+  border-left: 3px solid var(--accent);
+  padding-left: 16px;
+  margin-bottom: 28px;
+}
+.iter-titulo {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+.iter-detalle { margin-bottom: 10px; font-size: 0.9rem; }
+.iter-detalle p { margin-bottom: 4px; }
+.iter-ops summary {
+  cursor: pointer;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  user-select: none;
+}
+.iter-ops ol {
+  margin: 6px 0 0 20px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+.iter-ops ol li { margin-bottom: 2px; }
+
+.tablero-simplex {
+  border-collapse: collapse;
+  font-size: 0.88rem;
+  min-width: 300px;
+}
+.tablero-simplex th,
+.tablero-simplex td {
+  border: 1px solid var(--border);
+  padding: 5px 10px;
+  text-align: center;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+.tablero-simplex thead th {
+  background: var(--bg-code);
+  font-weight: 600;
+  font-size: 0.82rem;
+}
+.tablero-simplex .col-vb {
+  background: var(--bg-code);
+  font-weight: 600;
+}
+.tablero-simplex .fila-z {
+  background: var(--fila-z);
+  font-weight: 600;
+}
+.tablero-simplex tbody tr:hover { background: var(--accent-dim); }
+
+/* Fracciones inline */
+.frac { display: inline-block; vertical-align: middle; line-height: 1; }
+.frac sup, .frac sub { font-size: 0.75em; }
+.frac-entero { display: inline-block; }
+
+/* ── Tabla de vértices (Método Gráfico) ─────────────────────────────────── */
+.tabla-vertices-wrapper { overflow-x: auto; }
+.tabla-vertices-wrapper h3 {
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+.tabla-vertices {
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  min-width: 400px;
+}
+.tabla-vertices th,
+.tabla-vertices td {
+  border: 1px solid var(--border);
+  padding: 6px 12px;
+  text-align: center;
+}
+.tabla-vertices thead th {
+  background: var(--bg-code);
+  font-weight: 600;
+  font-size: 0.82rem;
+}
+.tabla-vertices .fila-optima {
+  background: var(--fila-optima);
+  font-weight: 600;
+  color: var(--success);
+}
+
+/* ── Responsive ─────────────────────────────────────────────────────────── */
+@media (max-width: 600px) {
+  .app-header { padding: 12px 14px; }
+  .app-header h1 { font-size: 1rem; }
+  .tab-nav { padding: 0 8px; }
+  .tab-btn { padding: 10px 12px; font-size: 0.84rem; }
+  .panel-interior { padding: 18px 12px 48px; gap: 20px; }
+  .form-bloque { padding: 14px 12px; }
+  .tablero-simplex, .tabla-vertices { font-size: 0.78rem; }
+  .tablero-simplex th, .tablero-simplex td,
+  .tabla-vertices th, .tabla-vertices td { padding: 4px 6px; }
+}

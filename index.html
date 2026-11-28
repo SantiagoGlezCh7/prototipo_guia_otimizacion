@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guía de Optimización Lineal</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════════════════════════════════
+     HEADER
+     ══════════════════════════════════════════════════════════════════════ -->
+<header class="app-header">
+  <div>
+    <h1>Guía de Optimización Lineal</h1>
+    <p>Método Gráfico · Simplex Estándar · Simplex Dual</p>
+  </div>
+  <button id="btn-tema" title="Cambiar modo">🌙</button>
+</header>
+
+<!-- ══════════════════════════════════════════════════════════════════════════
+     NAVEGACIÓN DE PESTAÑAS
+     ══════════════════════════════════════════════════════════════════════ -->
+<nav class="tab-nav" role="tablist">
+  <button id="tab-btn-grafico" class="tab-btn" role="tab" aria-controls="panel-grafico">📐 Método Gráfico</button>
+  <button id="tab-btn-simplex" class="tab-btn" role="tab" aria-controls="panel-simplex">📊 Simplex Estándar</button>
+  <button id="tab-btn-dual"    class="tab-btn" role="tab" aria-controls="panel-dual">🔄 Simplex Dual</button>
+</nav>
+
+<!-- ══════════════════════════════════════════════════════════════════════════
+     PANEL 1 — MÉTODO GRÁFICO
+     ══════════════════════════════════════════════════════════════════════ -->
+<section id="panel-grafico" class="tab-panel" role="tabpanel">
+  <div class="panel-interior">
+
+    <!-- Formulario -->
+    <div class="form-bloque">
+      <h3>Configurar problema — Método Gráfico <small style="font-weight:400;color:var(--text-muted)">(2 variables)</small></h3>
+
+      <!-- Tipo MAX / MIN -->
+      <div class="form-fila">
+        <label for="tipo-grafico">Tipo:</label>
+        <select id="tipo-grafico" name="tipo">
+          <option value="MAX">MAX</option>
+          <option value="MIN">MIN</option>
+        </select>
+        <span style="color:var(--text-muted);font-size:.88rem">Z =</span>
+        <!-- Coeficientes de Z -->
+        <div id="obj-grafico" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;"></div>
+      </div>
+
+      <!-- Restricciones -->
+      <div style="margin-top:12px;">
+        <div style="font-size:.85rem;font-weight:600;color:var(--text-muted);margin-bottom:6px;">Restricciones (x₁, x₂ ≥ 0 implícitas):</div>
+        <div id="header-rest-grafico" style="display:flex;gap:8px;align-items:center;margin-bottom:4px;padding-left:28px;"></div>
+        <div id="restricciones-grafico"></div>
+      </div>
+
+      <!-- Acciones -->
+      <div class="form-acciones">
+        <button id="btn-resolver-grafico" class="btn-primario">▶ Resolver</button>
+        <button id="btn-mas-rest-grafico"   class="btn-secundario">＋ Restricción</button>
+        <button id="btn-menos-rest-grafico" class="btn-secundario">－ Restricción</button>
+      </div>
+
+      <!-- Ejemplos -->
+      <div class="form-acciones" style="margin-top:8px;border-top:1px solid var(--border);padding-top:10px;">
+        <div class="ejemplos-lista">
+          <span>Ejemplo:</span>
+          <button id="btn-ejemplo-grafico" class="btn-secundario">
+            MAX 5x₁+4x₂ | 6x₁+4x₂≤24, x₁+2x₂≤6
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Canvas -->
+    <div class="canvas-wrapper">
+      <h3>Región Factible</h3>
+      <canvas id="canvas-grafico" width="700" height="455"></canvas>
+    </div>
+
+    <!-- Resultado -->
+    <div id="resultado-grafico"></div>
+
+    <!-- Descripción + Video (cargado por app.js) -->
+    <div id="info-grafico"></div>
+
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════════════════
+     PANEL 2 — SIMPLEX ESTÁNDAR  (sin canvas)
+     ══════════════════════════════════════════════════════════════════════ -->
+<section id="panel-simplex" class="tab-panel" role="tabpanel">
+  <div class="panel-interior">
+
+    <!-- Formulario -->
+    <div class="form-bloque">
+      <h3>Configurar problema — Simplex Estándar</h3>
+
+      <!-- Tipo MAX / MIN -->
+      <div class="form-fila">
+        <label for="tipo-simplex">Tipo:</label>
+        <select id="tipo-simplex" name="tipo">
+          <option value="MAX">MAX</option>
+          <option value="MIN">MIN</option>
+        </select>
+        <span style="color:var(--text-muted);font-size:.88rem">Z =</span>
+        <div id="obj-simplex" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;"></div>
+      </div>
+
+      <!-- Restricciones -->
+      <div style="margin-top:12px;">
+        <div style="font-size:.85rem;font-weight:600;color:var(--text-muted);margin-bottom:6px;">Restricciones (xᵢ ≥ 0 implícitas):</div>
+        <div id="header-rest-simplex" style="display:flex;gap:8px;align-items:center;margin-bottom:4px;padding-left:28px;"></div>
+        <div id="restricciones-simplex"></div>
+      </div>
+
+      <!-- Acciones -->
+      <div class="form-acciones">
+        <button id="btn-resolver-simplex" class="btn-primario">▶ Resolver</button>
+        <button id="btn-mas-var-simplex"    class="btn-secundario">＋ Variable</button>
+        <button id="btn-menos-var-simplex"  class="btn-secundario">－ Variable</button>
+        <button id="btn-mas-rest-simplex"   class="btn-secundario">＋ Restricción</button>
+        <button id="btn-menos-rest-simplex" class="btn-secundario">－ Restricción</button>
+      </div>
+
+      <!-- Ejemplos -->
+      <div class="form-acciones" style="margin-top:8px;border-top:1px solid var(--border);padding-top:10px;">
+        <div class="ejemplos-lista">
+          <span>Ejemplo:</span>
+          <button id="btn-ejemplo-simplex" class="btn-secundario">
+            MAX 2x₁+3x₂+x₃ | 3 restricciones ≤
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Resultado (tableros paso a paso, sin canvas) -->
+    <div id="resultado-simplex"></div>
+
+    <!-- Descripción + Video -->
+    <div id="info-simplex"></div>
+
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════════════════
+     PANEL 3 — SIMPLEX DUAL  (sin canvas)
+     ══════════════════════════════════════════════════════════════════════ -->
+<section id="panel-dual" class="tab-panel" role="tabpanel">
+  <div class="panel-interior">
+
+    <!-- Formulario -->
+    <div class="form-bloque">
+      <h3>Configurar problema — Simplex Dual</h3>
+
+      <!-- Tipo MAX / MIN -->
+      <div class="form-fila">
+        <label for="tipo-dual">Tipo:</label>
+        <select id="tipo-dual" name="tipo">
+          <option value="MAX">MAX</option>
+          <option value="MIN" selected>MIN</option>
+        </select>
+        <span style="color:var(--text-muted);font-size:.88rem">Z =</span>
+        <div id="obj-dual" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;"></div>
+      </div>
+
+      <!-- Restricciones -->
+      <div style="margin-top:12px;">
+        <div style="font-size:.85rem;font-weight:600;color:var(--text-muted);margin-bottom:6px;">Restricciones (xᵢ ≥ 0 implícitas, usa ≥ para activar Dual):</div>
+        <div id="header-rest-dual" style="display:flex;gap:8px;align-items:center;margin-bottom:4px;padding-left:28px;"></div>
+        <div id="restricciones-dual"></div>
+      </div>
+
+      <!-- Acciones -->
+      <div class="form-acciones">
+        <button id="btn-resolver-dual" class="btn-primario">▶ Resolver</button>
+        <button id="btn-mas-var-dual"    class="btn-secundario">＋ Variable</button>
+        <button id="btn-menos-var-dual"  class="btn-secundario">－ Variable</button>
+        <button id="btn-mas-rest-dual"   class="btn-secundario">＋ Restricción</button>
+        <button id="btn-menos-rest-dual" class="btn-secundario">－ Restricción</button>
+      </div>
+
+      <!-- Ejemplos -->
+      <div class="form-acciones" style="margin-top:8px;border-top:1px solid var(--border);padding-top:10px;">
+        <div class="ejemplos-lista">
+          <span>Ejemplo:</span>
+          <button id="btn-ejemplo-dual" class="btn-secundario">
+            MIN 2x₁+3x₂ | x₁+x₂≥4, x₁≥1
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Resultado (tableros paso a paso, sin canvas) -->
+    <div id="resultado-dual"></div>
+
+    <!-- Descripción + Video -->
+    <div id="info-dual"></div>
+
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════════════════
+     SCRIPTS — orden estricto de dependencias
+     ══════════════════════════════════════════════════════════════════════ -->
+<script src="fracciones.js"></script>
+<script src="algebraLineal.js"></script>
+<script src="contenido.js"></script>
+<script src="graficador.js"></script>
+<script src="app.js"></script>
+
+</body>
+</html>
